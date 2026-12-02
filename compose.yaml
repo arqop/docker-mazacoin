@@ -1,0 +1,19 @@
+services:
+  mazacoin:
+    image: ghcr.io/arqop/mazacoin:v0.16.4
+    platform: linux/amd64
+    restart: unless-stopped
+    stop_grace_period: 2m
+    user: "10001:10001"
+    ports:
+      - "12835:12835/tcp"
+    volumes:
+      - ./mazacoin-data:/home/maza/.maza
+    healthcheck:
+      test: ["CMD", "maza-cli", "-datadir=/home/maza/.maza", "-rpcconnect=127.0.0.1", "-rpcport=12832", "getblockcount"]
+      interval: 30s
+      timeout: 10s
+      retries: 8
+      start_period: 2m
+    logging:
+      driver: local

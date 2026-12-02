@@ -1,0 +1,6 @@
+server=1
+rpcuser=mazarpc
+rpcpassword=REPLACE_WITH_A_UNIQUE_RANDOM_PASSWORD
+rpcport=12832
+rpcbind=127.0.0.1
+port=12835
