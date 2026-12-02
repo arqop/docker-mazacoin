@@ -1,10 +1,24 @@
+secrets:
+  mazacoin_rpc_user:
+    environment: MAZACOIN_RPC_USER
+  mazacoin_rpc_password:
+    environment: MAZACOIN_RPC_PASSWORD
+
 services:
   mazacoin:
-    image: ghcr.io/arqop/mazacoin:v0.16.4
+    image: ghcr.io/arqop/mazacoin:v0.16.4-arqop1
     platform: linux/amd64
     restart: unless-stopped
     stop_grace_period: 2m
     user: "10001:10001"
+    environment:
+      RPC_DAEMON: /usr/local/bin/mazad
+      RPC_CONF_FILE: /home/maza/.maza/maza.conf
+    secrets:
+      - source: mazacoin_rpc_user
+        target: rpc_user
+      - source: mazacoin_rpc_password
+        target: rpc_password
     ports:
       - "12835:12835/tcp"
     volumes:
@@ -17,3 +31,13 @@ services:
       start_period: 2m
     logging:
       driver: local
+    networks:
+      mazacoin_rpc_backend:
+        ipv4_address: 10.240.19.2
+
+networks:
+  mazacoin_rpc_backend:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: "10.240.19.0/24"

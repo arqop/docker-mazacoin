@@ -38,9 +38,10 @@ COPY licenses/upstream-COPYING /usr/share/doc/mazacoin/upstream-COPYING
 RUN mazad -version && maza-cli -version
 ENV HOME=/home/maza
 WORKDIR /home/maza
+COPY --chmod=755 docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
 USER 10001:10001
 VOLUME ["/home/maza/.maza"]
 EXPOSE 12835
 HEALTHCHECK --interval=30s --timeout=10s --start-period=2m --retries=5 CMD maza-cli -datadir=/home/maza/.maza -rpcconnect=127.0.0.1 -rpcport=12832 getblockcount >/dev/null || exit 1
-ENTRYPOINT ["mazad"]
-CMD ["-datadir=/home/maza/.maza", "-daemon=0", "-server=1", "-printtoconsole", "-port=12835", "-rpcport=12832", "-rpcbind=127.0.0.1", "-rpcallowip=127.0.0.1"]
+ENTRYPOINT ["/usr/local/bin/docker-entrypoint.sh"]
+CMD ["-datadir=/home/maza/.maza", "-daemon=0", "-server=1", "-printtoconsole", "-port=12835", "-rpcport=12832", "-rpcbind=0.0.0.0", "-rpcallowip=127.0.0.1", "-rpcallowip=10.240.19.*"]
