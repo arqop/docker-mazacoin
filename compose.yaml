@@ -6,7 +6,7 @@ secrets:
 
 services:
   mazacoin:
-    image: ghcr.io/arqop/mazacoin:v0.16.4-arqop1
+    image: ghcr.io/arqop/mazacoin:v0.16.4-arqop2
     platform: linux/amd64
     restart: unless-stopped
     stop_grace_period: 2m
