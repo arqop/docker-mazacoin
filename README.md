@@ -1,5 +1,7 @@
 # ARQOP MazaCoin image
 
+[![Image build](https://github.com/arqop/docker-mazacoin/actions/workflows/publish.yml/badge.svg)](https://github.com/arqop/docker-mazacoin/actions/workflows/publish.yml)
+
 Packages the official MazaCoin Core v0.16.4 Linux AMD64 release binary. The archive SHA-256 is pinned in the Dockerfile. The daemon runs directly as UID/GID `10001:10001` with home `/home/maza`.
 
 - Upstream source: https://github.com/MazaCoin/maza
